@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "data_status": "SAMPLE",
+    "area": {
+      "name": "Hyderabad pilot area",
+      "center": { "lat": 17.44, "lng": 78.365 },
+      "bounds": {
+        "south": 17.4,
+        "west": 78.33,
+        "north": 17.5,
+        "east": 78.42
+      }
+    },
+    "demo_scenario": {
+      "location": {
+        "lat": 17.438,
+        "lng": 78.366,
+        "label": "Gachibowli demo point"
+      },
+      "injuries": ["head_injury", "heavy_bleeding"]
+    },
+    "disclaimer": "Prototype data. Facility names and locations are real, but capability flags, trauma levels and PM-RAHAT designation flags are demo assumptions (designation_verified=false). Capabilities not confirmed from a public source are treated as unavailable. Do not use for real emergencies; call 108 or 112.",
+    "updated_at": "2026-12-26"
+  },
+  "hospitals": [
+    {
+      "id": "kims-gachibowli",
+      "name": "KIMS Hospitals, Gachibowli",
+      "lat": 17.4200752,
+      "lng": 78.3850206,
+      "has_ct": true,
+      "has_icu": true,
+      "has_blood_bank": true,
+      "trauma_level": 1,
+      "pm_rahat_designated": true,
+      "designation_verified": false,
+      "capabilities_note": "Prototype flags: CT, ICU and blood bank; not verified against a public source."
+    },
+    {
+      "id": "medicover-hitec-city",
+      "name": "Medicover Hospitals, HITEC City",
+      "lat": 17.4466685,
+      "lng": 78.3801261,
+      "has_ct": true,
+      "has_icu": true,
+      "has_blood_bank": true,
+      "trauma_level": 1,
+      "pm_rahat_designated": true,
+      "designation_verified": false,
+      "capabilities_note": "Prototype flags: CT, ICU and blood bank; not verified against a public source."
+    },
+    {
+      "id": "star-nanakramguda",
+      "name": "STAR Hospitals, Nanakramguda",
+      "lat": 17.419053,
+      "lng": 78.3540495,
+      "has_ct": true,
+      "has_icu": true,
+      "has_blood_bank": true,
+      "trauma_level": 1,
+      "pm_rahat_designated": true,
+      "designation_verified": false,
+      "capabilities_note": "Prototype flags: CT, ICU and blood bank; not verified against a public source."
+    },
+    {
+      "id": "care-hitec-city",
+      "name": "CARE Hospitals, HITEC City",
+      "lat": 17.4305371,
+      "lng": 78.3722442,
+      "has_ct": true,
+      "has_icu": false,
+      "has_blood_bank": true,
+      "trauma_level": 2,
+      "pm_rahat_designated": true,
+      "designation_verified": false,
+      "capabilities_note": "Prototype flags: CT and blood bank; ICU not confirmed, so treated as unavailable."
+    },
+    {
+      "id": "aig-gachibowli",
+      "name": "AIG Hospitals, Gachibowli",
+      "lat": 17.443272,
+      "lng": 78.3662765,
+      "has_ct": true,
+      "has_icu": false,
+      "has_blood_bank": false,
+      "trauma_level": 2,
+      "pm_rahat_designated": false,
+      "designation_verified": false,
+      "capabilities_note": "Prototype flags: CT only; ICU and blood bank not confirmed, so treated as unavailable."
+    },
+    {
+      "id": "omega-gachibowli",
+      "name": "Omega Multi-speciality Hospital, Gachibowli",
+      "lat": 17.4364427,
+      "lng": 78.3674568,
+      "has_ct": false,
+      "has_icu": false,
+      "has_blood_bank": false,
+      "trauma_level": 3,
+      "pm_rahat_designated": false,
+      "designation_verified": false,
+      "capabilities_note": "No CT, ICU or blood bank confirmed from a public source; all treated as unavailable."
+    },
+    {
+      "id": "sravani-madhapur",
+      "name": "Sravani Hospitals, Madhapur",
+      "lat": 17.4511133,
+      "lng": 78.3984367,
+      "has_ct": false,
+      "has_icu": false,
+      "has_blood_bank": false,
+      "trauma_level": 3,
+      "pm_rahat_designated": false,
+      "designation_verified": false,
+      "capabilities_note": "No CT, ICU or blood bank confirmed from a public source; all treated as unavailable."
+    },
+    {
+      "id": "sree-manju-kondapur",
+      "name": "Sree Manju Hospitals, Kondapur",
+      "lat": 17.4693329,
+      "lng": 78.3609336,
+      "has_ct": false,
+      "has_icu": false,
+      "has_blood_bank": false,
+      "trauma_level": 3,
+      "pm_rahat_designated": false,
+      "designation_verified": false,
+      "capabilities_note": "No CT, ICU or blood bank confirmed from a public source; all treated as unavailable."
+    },
+    {
+      "id": "my-doctor-kondapur",
+      "name": "My Doctor Hospital, Kondapur",
+      "lat": 17.4774699,
+      "lng": 78.3474454,
+      "has_ct": false,
+      "has_icu": false,
+      "has_blood_bank": false,
+      "trauma_level": 3,
+      "pm_rahat_designated": false,
+      "designation_verified": false,
+      "capabilities_note": "No CT, ICU or blood bank confirmed from a public source; all treated as unavailable."
+    },
+    {
+      "id": "care-nest-gachibowli",
+      "name": "Care Nest Multi Speciality Hospital, Gachibowli",
+      "lat": 17.4521057,
+      "lng": 78.3645822,
+      "has_ct": false,
+      "has_icu": false,
+      "has_blood_bank": false,
+      "trauma_level": 3,
+      "pm_rahat_designated": false,
+      "designation_verified": false,
+      "capabilities_note": "No CT, ICU or blood bank confirmed from a public source; all treated as unavailable."
+    }
+  ]
+}

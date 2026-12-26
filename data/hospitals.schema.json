@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://traumamatch.local/schemas/hospitals.schema.json",
+  "title": "TraumaMatch hospital dataset",
+  "description": "Schema for data/hospitals.json. Facility names and locations may be real; capability and PM-RAHAT flags are demo assumptions until verified.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "hospitals"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "data_status", "area", "demo_scenario", "disclaimer", "updated_at"],
+      "properties": {
+        "schema_version": { "const": 1 },
+        "data_status": {
+          "type": "string",
+          "enum": ["SAMPLE", "VERIFIED"],
+          "description": "SAMPLE marks prototype data: facility names and locations may be real, but capability and PM-RAHAT flags are demo assumptions unless verified individually. VERIFIED means every entry has been checked against an authoritative source."
+        },
+        "area": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "center", "bounds"],
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "center": { "$ref": "#/$defs/coordinate" },
+            "bounds": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["south", "west", "north", "east"],
+              "properties": {
+                "south": { "type": "number", "minimum": -90, "maximum": 90 },
+                "west": { "type": "number", "minimum": -180, "maximum": 180 },
+                "north": { "type": "number", "minimum": -90, "maximum": 90 },
+                "east": { "type": "number", "minimum": -180, "maximum": 180 }
+              }
+            }
+          }
+        },
+        "demo_scenario": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Scripted crash scenario used by Demo mode, the \"use demo location\" fallback and the /simulate reference injuries. The location must fall inside meta.area.bounds so the city can be swapped in one file.",
+          "required": ["location", "injuries"],
+          "properties": {
+            "location": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["lat", "lng", "label"],
+              "properties": {
+                "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+                "lng": { "type": "number", "minimum": -180, "maximum": 180 },
+                "label": { "type": "string", "minLength": 1 }
+              }
+            },
+            "injuries": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": ["head_injury", "heavy_bleeding", "unconscious", "fracture", "chest_injury"]
+              }
+            }
+          }
+        },
+        "disclaimer": { "type": "string", "minLength": 1 },
+        "updated_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+      }
+    },
+    "hospitals": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/hospital" }
+    }
+  },
+  "$defs": {
+    "coordinate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lat", "lng"],
+      "properties": {
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lng": { "type": "number", "minimum": -180, "maximum": 180 }
+      }
+    },
+    "hospital": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "lat",
+        "lng",
+        "has_ct",
+        "has_icu",
+        "has_blood_bank",
+        "trauma_level",
+        "pm_rahat_designated",
+        "capabilities_note"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "Stable lowercase slug, unique within the file."
+        },
+        "name": { "type": "string", "minLength": 2 },
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lng": { "type": "number", "minimum": -180, "maximum": 180 },
+        "has_ct": {
+          "type": "boolean",
+          "description": "True only when a CT scanner is confirmed from a public source; otherwise false (treated as unavailable)."
+        },
+        "has_icu": {
+          "type": "boolean",
+          "description": "True only when an ICU is confirmed from a public source; otherwise false (treated as unavailable)."
+        },
+        "has_blood_bank": {
+          "type": "boolean",
+          "description": "True only when a blood bank is confirmed from a public source; otherwise false (treated as unavailable)."
+        },
+        "trauma_level": {
+          "type": "integer",
+          "enum": [1, 2, 3],
+          "description": "Stated rule: 1 = CT + ICU + blood bank confirmed; 2 = at least one of CT, ICU or blood bank confirmed; 3 = none confirmed (treated as unavailable)."
+        },
+        "pm_rahat_designated": {
+          "type": "boolean",
+          "description": "Demo assumption in sample data; check designation_verified before treating it as confirmed."
+        },
+        "designation_verified": {
+          "type": "boolean",
+          "default": false,
+          "description": "True only when PM-RAHAT designation has been checked against an official source. Defaults to false."
+        },
+        "capabilities_note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Short note on how the capability flags were set, including anything treated as unavailable for lack of a public source."
+        }
+      }
+    }
+  }
+}
